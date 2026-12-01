@@ -1,0 +1,378 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #0b1120;
+}
+
+/* =========================
+   PAGE STRUCTURE
+========================= */
+
+.calculator-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+
+  background:
+    radial-gradient(circle at top left, #1e3a8a33, transparent 40%),
+    radial-gradient(circle at bottom right, #7c3aed22, transparent 40%),
+    #0b1120;
+}
+
+/* =========================
+   CALCULATOR CARD
+========================= */
+
+.calculator-card {
+  width: 100%;
+  max-width: 430px;
+
+  background: rgba(17, 24, 39, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 24px;
+  padding: 32px;
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  animation: cardEntrance 0.6s ease;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.calculator-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 15px;
+
+  border-radius: 18px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+}
+
+.calculator-header h1 {
+  color: #f8fafc;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.calculator-header p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* =========================
+   RESULT BOX
+========================= */
+
+.result-box {
+  background: #0b1220;
+  border: 1px solid #263247;
+
+  border-radius: 16px;
+  padding: 20px;
+
+  margin-bottom: 25px;
+  text-align: right;
+
+  transition: border-color 0.3s ease;
+}
+
+.result-box:hover {
+  border-color: #6366f1;
+}
+
+.result-label {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.result-value {
+  color: #ffffff;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 700;
+
+  word-break: break-all;
+  overflow-wrap: anywhere;
+
+  transition: color 0.3s ease;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-group label {
+  display: block;
+  color: #cbd5e1;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px;
+
+  border: 1px solid #334155;
+  border-radius: 12px;
+
+  background: #111827;
+  color: white;
+
+  font-size: 18px;
+  outline: none;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.input-group input::placeholder {
+  color: #64748b;
+}
+
+.input-group input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* =========================
+   OPERATION BUTTONS
+========================= */
+
+.operations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+
+  margin-bottom: 20px;
+}
+
+.operation-btn {
+  min-height: 95px;
+
+  border: 1px solid transparent;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+
+  color: white;
+}
+
+.operation-btn span {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.operation-btn small {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.operation-btn:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.12);
+}
+
+.operation-btn:active {
+  transform: scale(0.96);
+}
+
+/* ADD */
+
+.add {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+}
+
+/* SUBTRACT */
+
+.subtract {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.15);
+}
+
+/* MULTIPLY */
+
+.multiply {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+}
+
+/* DIVIDE */
+
+.divide {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.15);
+}
+
+/* =========================
+   RESET BUTTONS
+========================= */
+
+.reset-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.reset-section button {
+  padding: 13px 10px;
+
+  border-radius: 12px;
+  border: 1px solid #334155;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.reset-section button:hover {
+  transform: translateY(-2px);
+}
+
+.reset-input-btn {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.reset-input-btn:hover {
+  background: #334155;
+}
+
+.reset-result-btn {
+  background: #312e81;
+  color: #e0e7ff;
+  border-color: #4338ca !important;
+}
+
+.reset-result-btn:hover {
+  background: #4338ca;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.calculator-footer {
+  margin-top: 25px;
+  padding-top: 18px;
+
+  border-top: 1px solid #263247;
+
+  text-align: center;
+}
+
+.calculator-footer p {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+  .calculator-page {
+    padding: 15px;
+  }
+
+  .calculator-card {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .calculator-header h1 {
+    font-size: 24px;
+  }
+
+  .operation-btn {
+    min-height: 85px;
+  }
+
+  .reset-section button {
+    font-size: 12px;
+    padding: 12px 8px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+button:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 3px;
+}
